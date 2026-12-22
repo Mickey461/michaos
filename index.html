@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MichaOS — Système d'Exploitation en Ligne</title>
+    <title>MichaOS 64-bit — Système d'Exploitation x86_64</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         body {
@@ -13,107 +13,116 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px;
+            padding: 32px 20px;
         }
+        .container { width: 100%; max-width: 960px; }
         header {
-            width: 100%;
-            max-width: 1060px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
-            padding: 14px 22px;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px 28px;
             background: rgba(15, 23, 42, 0.78);
             border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 18px;
+            border-radius: 20px;
             backdrop-filter: blur(12px);
+            margin-bottom: 28px;
         }
-        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand { display: flex; align-items: center; gap: 16px; }
         .logo-m {
-            width: 42px; height: 42px; border-radius: 12px;
+            width: 50px; height: 50px; border-radius: 14px;
             background: linear-gradient(135deg, #38bdf8, #a855f7);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 900; font-size: 22px; color: #fff;
+            font-weight: 900; font-size: 26px; color: #fff;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
         }
-        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn {
-            padding: 10px 16px; border-radius: 12px; border: none;
-            font-weight: 600; cursor: pointer; text-decoration: none;
-            font-size: 13px; transition: transform 0.15s;
+        .btn-download {
+            padding: 14px 24px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.15s;
         }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
-        .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-        #screen_container {
-            width: 1024px;
-            max-width: 100%;
-            height: 768px;
-            background: #000;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid rgba(56, 189, 248, 0.45);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+        .btn-download:hover { transform: translateY(-2px); }
+        .card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
         }
-        #screen_container canvas { width: 100% !important; height: 100% !important; object-fit: contain; }
-        .info-bar {
-            width: 100%; max-width: 1060px; margin-top: 14px;
-            display: flex; justify-content: space-between; color: #94a3b8; font-size: 13px;
+        h2 { font-size: 19px; margin-bottom: 14px; color: #38bdf8; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .feat {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .feat h3 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+        .feat p { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+        pre {
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            overflow-x: auto;
+            color: #4ade80;
+            font-size: 13px;
+            margin-top: 10px;
         }
     </style>
-    <script src="libv86.js"></script>
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <div class="logo-m">M</div>
-            <div>
-                <h1 style="font-size: 19px;">MichaOS <span style="color:#38bdf8;">v16.0</span></h1>
-                <p style="font-size: 12px; color: #94a3b8;">Exécution directe sur GitHub Pages • Innovation • Performance</p>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo-m">M</div>
+                <div>
+                    <h1 style="font-size: 22px;">MichaOS <span style="color:#38bdf8;">64-bit v16.0</span></h1>
+                    <p style="font-size: 13px; color: #94a3b8;">Système d'exploitation x86_64 autonome • Innovation • Performance • Simplicité</p>
+                </div>
+            </div>
+            <a class="btn-download" href="michaos64.iso" download>⬇ Télécharger michaos64.iso</a>
+        </header>
+
+        <div class="card">
+            <h2>Architecture & Fonctionnalités Natives (100 % 64-bit)</h2>
+            <div class="grid">
+                <div class="feat">
+                    <h3>Noyau x86_64 Long Mode</h3>
+                    <p>Pagination 4 niveaux (PML4), table d'interruptions IDT64, ordonnanceur préemptif 100 Hz et allocateur dynamique 8 Mo.</p>
+                </div>
+                <div class="feat">
+                    <h3>Interface Graphique TrueColor</h3>
+                    <p>Résolution 1024×768 32 bits avec moteur typographique lissé, menu système façon macOS et Centre de Contrôle Rapide.</p>
+                </div>
+                <div class="feat">
+                    <h3>20 Applications Intégrées</h3>
+                    <p>IDE MichaLang 64-bit, Navigateur Chrome, Bloc-Notes illimité (4096 car.), Studio Paint HD, Explorateur et Jeux.</p>
+                </div>
+                <div class="feat">
+                    <h3>Pilotes Matériels Natifs</h3>
+                    <p>Disque dur persistant ATA PIO, carte réseau Realtek RTL8139 (DHCP/DNS/HTTP), horloge CMOS et synthèse audio PC Speaker.</p>
+                </div>
             </div>
         </div>
-        <div class="actions">
-            <button class="btn btn-primary" onclick="restartMichaOS()">↻ Redémarrer</button>
-            <button class="btn btn-primary" onclick="goFullscreen()">⛶ Plein écran</button>
-            <a class="btn btn-success" href="michaos64.iso" download>⬇ ISO 64-bit (PC / QEMU)</a>
+
+        <div class="card">
+            <h2>Démarrer MichaOS 64-bit sur PC (QEMU / VirtualBox / USB)</h2>
+            <p style="font-size: 14px; color: #cbd5e1;">Identifiants de session par défaut : <strong>micha</strong> / <strong>1234</strong></p>
+            <pre>qemu-system-x86_64 -vga std -usb -device usb-tablet -audiodev pa,id=snd0 -machine pcspk-audiodev=snd0 -cdrom michaos64.iso -hda disk64.img -netdev user,id=n0 -device rtl8139,netdev=n0</pre>
         </div>
-    </header>
-
-    <div id="screen_container">
-        <div style="white-space: pre; font: 14px monospace; color: #38bdf8;">Démarrage de MichaOS en cours...</div>
-        <canvas style="display:none;"></canvas>
     </div>
-
-    <div class="info-bar">
-        <span>Identifiants : <strong>micha</strong> / <strong>1234</strong> • Clique dans l'écran pour activer la souris</span>
-        <span style="color:#4ade80;">● En ligne sur GitHub Pages</span>
-    </div>
-
-    <script>
-        let emulator = null;
-        window.onload = function() {
-            const Starter = window.V86 || window.V86Starter;
-            emulator = new Starter({
-                wasm_path: "v86.wasm",
-                memory_size: 128 * 1024 * 1024,
-                vga_memory_size: 8 * 1024 * 1024,
-                screen_container: document.getElementById("screen_container"),
-                bios: { url: "seabios.bin" },
-                vga_bios: { url: "vgabios.bin" },
-                cdrom: { url: "michaos-web.iso" },
-                autostart: true
-            });
-        };
-        function restartMichaOS() {
-            if (emulator) emulator.restart();
-        }
-        function goFullscreen() {
-            const el = document.getElementById("screen_container");
-            if (el.requestFullscreen) el.requestFullscreen();
-        }
-    </script>
 </body>
 </html>
